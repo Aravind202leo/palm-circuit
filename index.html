@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5,viewport-fit=cover">
+<title>Palm Circuit • Aravind S</title>
+<meta name="description" content="Drive around Aravind S’s interactive portfolio. Visit the project garage, career tower and Moon Relay arcade, or jump to the résumé. Software Developer at Oracle.">
+<meta name="theme-color" content="#74dcf6">
+<link rel="icon" href="assets/flag.svg"><link rel="stylesheet" href="style.css">
+<script src="drive.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="menu" viewBox="0 0 24 24"><path d="M3.5 5.5h17m-17 6.5h17m-17 6.5h17"/></symbol>
+ <symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+ <symbol id="on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m2-9q6 6 0 12"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/><path d="M17 3v4m-2-2h4"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></symbol>
+ <symbol id="go" viewBox="0 0 24 24"><path d="m5 5 6.5 7L5 19m9-14 6.5 7-6.5 7"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M2 6l6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></symbol>
+ <symbol id="profile" viewBox="0 0 24 24"><circle cx="12" cy="7.75" r="4.5"/><path d="M3.5 21Q4 15 12 15t8.5 6"/></symbol>
+ <symbol id="tools" viewBox="0 0 24 24"><path d="M2 7h8l2-3h8q2 0 2 2v12q0 2-2 2H4q-2 0-2-2zM2 10h20"/></symbol>
+ <symbol id="case" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><path d="M8 7V4h8v3M2 12q10 3 20 0M12 13v3"/></symbol>
+ <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M10 10h4v4h-4z"/></symbol>
+ <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 8 9-8"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+ <symbol id="pad" viewBox="0 0 24 24"><path d="M6 5h12q3 0 4 12 0 5-6-1H8q-6 6-6 1Q3 5 6 5ZM6 11h4m-2-2v4m7-1h.1m2-2h.1"/></symbol>
+ <symbol id="horn" viewBox="0 0 24 24"><path d="M9 9 20 4v16L9 15m0-6v6q-8 5-7-3-1-7 7-3Z"/></symbol>
+ <symbol id="file" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM13 2v6h6M9 13h6m-6 4h6"/></symbol>
+ <symbol id="flag" viewBox="0 0 24 24"><path d="M4 22V4q5-3 9 0t8 0v11q-4 3-8 0t-9 0"/></symbol>
+</svg>
+<main aria-label="Aravind S, Software Developer at Oracle">
+ <h1 class="sr">Aravind S • Software Developer at Oracle</h1>
+ <canvas id="game" aria-label="Miniature island circuit. Drive with arrow keys or WASD, jump with Space and honk with H. Choose the menu for direct access."></canvas>
+ <div id="fallback" hidden><h2>Aravind S</h2><p>Software Developer at Oracle</p><button class="button" data-open="menu">View portfolio</button></div>
+ <header class="hud">
+  <button id="brand" aria-label="Palm Circuit — return to the start" title="Return to the start"><img src="assets/flag.svg" alt=""><span>Palm <em>Circuit</em></span></button>
+  <nav aria-label="Island controls">
+   <button class="button round" id="day" title="Switch to night" aria-label="Night mode" aria-pressed="false"><svg><use href="#moon"/></svg></button>
+   <button class="button round" id="sound" title="Sound on" aria-label="Sound" aria-pressed="false"><svg><use href="#off"/></svg></button>
+   <button class="button" data-open="menu"><svg><use href="#menu"/></svg>Menu</button>
+  </nav>
+ </header>
+ <button id="near" class="button" hidden></button>
+ <div id="toast" role="status" hidden></div>
+ <div id="touring" hidden><div><span id="route"></span><button id="skip">Skip ride</button></div><button id="stop" title="End tour" aria-label="End tour"><svg><use href="#close"/></svg></button></div>
+ <footer class="hud">
+  <button id="mapButton" data-open="map" aria-label="Open island map" title="Island map (M)"><strong id="collected" hidden></strong><canvas id="mini" width="340" height="340"></canvas><span><svg><use href="#map"/></svg></span></button>
+  <div id="controls">
+   <span class="keys">
+    <button data-key="ArrowLeft" aria-label="Steer left"><kbd>←</kbd></button>
+    <button data-key="ArrowUp" aria-label="Drive forward"><kbd>↑</kbd></button>
+    <button data-key="ArrowDown" aria-label="Reverse"><kbd>↓</kbd></button>
+    <button data-key="ArrowRight" aria-label="Steer right"><kbd>→</kbd></button>
+   </span>Drive<i></i><button data-key="Space"><kbd>Space</kbd>Jump</button><i></i><button data-key="KeyH"><kbd>H</kbd>Honk</button>
+  </div>
+  <button class="button sunny" id="tour">Take a tour <svg><use href="#go"/></svg></button>
+ </footer>
+ <div id="mobile">
+  <div><button data-key="ArrowLeft" aria-label="Steer left" class="button round"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button><button data-key="ArrowRight" aria-label="Steer right" class="button round"><svg><use href="#arrow"/></svg></button></div>
+  <div>
+   <button class="button round" data-key="ArrowDown" aria-label="Reverse"><svg style="transform:rotate(90deg)"><use href="#arrow"/></svg></button>
+   <button class="button round" data-key="ArrowUp" aria-label="Drive forward"><svg style="transform:rotate(-90deg)"><use href="#arrow"/></svg></button>
+   <button class="button round sunny" data-key="Space" aria-label="Jump">Jump</button>
+  </div>
+ </div>
+</main>
+<dialog id="panel"><div id="panelContent"></div></dialog>
+<noscript>JavaScript is required for the drive. <a href="assets/Aravind_S_Resume.pdf">Aravind’s résumé</a></noscript>
+</body></html>
